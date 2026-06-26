@@ -1,0 +1,142 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGSERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(180) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(30) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS service_registry (
+  id BIGSERIAL PRIMARY KEY,
+  service_name VARCHAR(120) NOT NULL UNIQUE,
+  provider_name VARCHAR(180) NOT NULL,
+  endpoint_url TEXT NOT NULL,
+  method VARCHAR(10) NOT NULL DEFAULT 'GET',
+  status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+  description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS consent_records (
+  id BIGSERIAL PRIMARY KEY,
+  consent_id VARCHAR(80) NOT NULL,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  requested_service VARCHAR(120) NOT NULL,
+  provider_name VARCHAR(180) NOT NULL,
+  purpose TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGSERIAL PRIMARY KEY,
+  transaction_id VARCHAR(80) NOT NULL,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  requester_role VARCHAR(30) NOT NULL,
+  service_called VARCHAR(120) NOT NULL,
+  provider_name VARCHAR(180) NOT NULL,
+  request_status VARCHAR(20) NOT NULL,
+  timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  remarks TEXT
+);
+
+CREATE TABLE IF NOT EXISTS identity_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  full_name VARCHAR(180) NOT NULL,
+  dob DATE NOT NULL,
+  address TEXT NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS education_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  qualification VARCHAR(180) NOT NULL,
+  institution VARCHAR(180) NOT NULL,
+  passing_year INTEGER NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS revenue_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  income_category VARCHAR(120) NOT NULL,
+  certificate_status VARCHAR(30) NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGSERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(180) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(30) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS service_registry (
+  id BIGSERIAL PRIMARY KEY,
+  service_name VARCHAR(120) NOT NULL UNIQUE,
+  provider_name VARCHAR(180) NOT NULL,
+  endpoint_url TEXT NOT NULL,
+  method VARCHAR(10) NOT NULL DEFAULT 'GET',
+  status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+  description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS consent_records (
+  id BIGSERIAL PRIMARY KEY,
+  consent_id VARCHAR(80) NOT NULL,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  requested_service VARCHAR(120) NOT NULL,
+  provider_name VARCHAR(180) NOT NULL,
+  purpose TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGSERIAL PRIMARY KEY,
+  transaction_id VARCHAR(80) NOT NULL,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  requester_role VARCHAR(30) NOT NULL,
+  service_called VARCHAR(120) NOT NULL,
+  provider_name VARCHAR(180) NOT NULL,
+  request_status VARCHAR(20) NOT NULL,
+  timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  remarks TEXT
+);
+
+CREATE TABLE IF NOT EXISTS identity_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  full_name VARCHAR(180) NOT NULL,
+  dob DATE NOT NULL,
+  address TEXT NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS education_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  qualification VARCHAR(180) NOT NULL,
+  institution VARCHAR(180) NOT NULL,
+  passing_year INTEGER NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS revenue_records (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  income_category VARCHAR(120) NOT NULL,
+  certificate_status VARCHAR(30) NOT NULL,
+  verification_status VARCHAR(30) NOT NULL
+);

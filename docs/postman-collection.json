@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Data Setu PoC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@datasetu.in\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4001/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4001/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exchange",
+      "item": [
+        {
+          "name": "Create Consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"services\": [\"identity-verification\", \"education-verification\"],\n  \"purpose\": \"Service eligibility verification\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4002/consent/create",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4002",
+              "path": ["consent", "create"]
+            }
+          }
+        },
+        {
+          "name": "Request Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"services\": [\"identity-verification\", \"education-verification\", \"revenue-verification\"],\n  \"purpose\": \"Service eligibility verification\",\n  \"consentId\": \"CONSENT-ABCD1234\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4002/exchange/request-verification",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4002",
+              "path": ["exchange", "request-verification"]
+            }
+          }
+        },
+        {
+          "name": "Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:4002/audit/logs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4002",
+              "path": ["audit", "logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Auth Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:4001/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Exchange Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:4002/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4002",
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+{
+  "info": {
+    "name": "Data Setu PoC",
+    "_postman_id": "b0c6eb02-4d58-4f7e-8e0d-6b9bc5ca1111",
+    "description": "Core requests for the Data Setu secure exchange PoC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@datasetu.in\",\n  \"password\": \"Password@123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4001/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4001",
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Create Consent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"services\": [\"identity-verification\", \"education-verification\"],\n  \"purpose\": \"Service eligibility verification\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4002/consent/create",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4002",
+          "path": ["consent", "create"]
+        }
+      }
+    },
+    {
+      "name": "Request Verification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"services\": [\"identity-verification\", \"education-verification\", \"revenue-verification\"],\n  \"purpose\": \"Service eligibility verification\",\n  \"consentId\": \"CONSENT-xxxx\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4002/exchange/request-verification",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4002",
+          "path": ["exchange", "request-verification"]
+        }
+      }
+    },
+    {
+      "name": "Get Audit Logs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:4002/audit/logs",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4002",
+          "path": ["audit", "logs"]
+        }
+      }
+    },
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Auth Health",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4001/health"
+          }
+        },
+        {
+          "name": "Exchange Health",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4002/health"
+          }
+        },
+        {
+          "name": "Identity Health",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4003/health"
+          }
+        },
+        {
+          "name": "Education Health",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4004/health"
+          }
+        },
+        {
+          "name": "Revenue Health",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4005/health"
+          }
+        }
+      ]
+    }
+  ]
+}
