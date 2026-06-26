@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Data Setu
 
 Data Setu is an India-ready, X-Road-inspired secure data exchange proof of concept. It shows secure interoperability, decentralized data ownership, service discovery, consent-based sharing, and audit logging without introducing heavy enterprise infrastructure on day one.
@@ -156,3 +157,7 @@ npm run revenue
 - Add Kong as an optional API gateway.
 - Introduce stronger identity and key management when the PoC grows.
 - Add more departments and service types by extending the registry table.
+=======
+# DataSetu
+India's X-Road Implementation
+>>>>>>> 543df536fd9d2edc20caccea862710f79fd8e34e
