@@ -1,24 +1,4 @@
 const ROLES = {
-  ADMIN: 'ADMIN',
-  DEPARTMENT: 'DEPARTMENT',
-  USER: 'USER',
-};
-
-const CONSENT_STATUS = {
-  APPROVED: 'APPROVED',
-};
-
-const REQUEST_STATUS = {
-  FAILED: 'FAILED',
-  SUCCESS: 'SUCCESS',
-};
-
-module.exports = {
-  CONSENT_STATUS,
-  REQUEST_STATUS,
-  ROLES,
-};
-const ROLES = {
   USER: 'USER',
   DEPARTMENT: 'DEPARTMENT',
   ADMIN: 'ADMIN'

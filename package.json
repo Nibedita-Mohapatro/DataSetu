@@ -13,6 +13,7 @@
     "lint": "node --check auth-service/index.js && node --check exchange-service/index.js && node --check identity-service/index.js && node --check education-service/index.js && node --check revenue-service/index.js"
   },
   "dependencies": {
+    "axios": "^1.18.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
