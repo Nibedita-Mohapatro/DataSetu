@@ -5,12 +5,12 @@
   "description": "India-ready, X-Road-inspired secure data exchange PoC",
   "main": "README.md",
   "scripts": {
-    "auth": "node auth-service/index.js",
-    "exchange": "node exchange-service/index.js",
-    "identity": "node identity-service/index.js",
-    "education": "node education-service/index.js",
-    "revenue": "node revenue-service/index.js",
-    "lint": "node --check auth-service/index.js && node --check exchange-service/index.js && node --check identity-service/index.js && node --check education-service/index.js && node --check revenue-service/index.js"
+    "auth": "node backend/auth-service/index.js",
+    "exchange": "node backend/exchange-service/index.js",
+    "identity": "node backend/identity-service/index.js",
+    "education": "node backend/education-service/index.js",
+    "revenue": "node backend/revenue-service/index.js",
+    "lint": "node --check backend/auth-service/index.js && node --check backend/exchange-service/index.js && node --check backend/identity-service/index.js && node --check backend/education-service/index.js && node --check backend/revenue-service/index.js"
   },
   "dependencies": {
     "axios": "^1.18.1",
